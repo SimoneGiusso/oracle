@@ -1,0 +1,10 @@
+services:
+  oracle:
+    image: container-registry.oracle.com/database/free:23.9.0.0-lite-arm64
+    container_name: oracle-deadlock
+    ports:
+      - 1521:1521
+    environment:
+      ORACLE_PWD: psw
+    volumes:
+      - ./init.sql:/opt/oracle/scripts/startup/init.sql # This runs in 'free' DB
